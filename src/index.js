@@ -5,8 +5,21 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-connectDB();
-
+connectDB()
+.then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+        console.log(`Server is running on port ${process.env.PORT || 8000}`);
+    })
+    app.on("error", (err) => {
+        console.error("Express server error", err);
+        throw err;
+    })
+    console.log("Database connected successfully");
+})
+.catch((error) => {
+    console.error("Database connection failed !!!", error);
+    process.exit(1); // Exit the process with a failure code
+});
 
 
 /* 
